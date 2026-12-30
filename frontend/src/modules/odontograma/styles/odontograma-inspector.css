@@ -1,0 +1,1669 @@
+/* =========================================================
+   6. APARTADO INSPECTOR — FICHA DE DATOS DEL DIENTE SELECCIONADO
+   ========================================================= */
+
+.odo-side-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 80px;
+  align-self: start;
+  width: 100%;
+  z-index: 10;
+}
+
+.odo-inspector-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.odo-inspector-card:hover {
+  border-color: var(--border-strong);
+}
+
+.odo-inspector-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.odo-inspector-avatar-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.odo-inspector-num {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.odo-inspector-title-area {
+  min-width: 0;
+  flex: 1;
+}
+
+.odo-inspector-name {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.odo-inspector-quadrant {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 2px;
+}
+
+.odo-inspector-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.odo-meta-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.odo-meta-badges-row .badge {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.odo-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.odo-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+}
+
+.odo-status-hero-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.odo-active-faces-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.odo-active-face-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+}
+
+.odo-face-chip-key {
+  font-weight: 800;
+  width: 18px;
+  color: var(--primary);
+}
+
+.odo-face-chip-name {
+  flex: 1;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Grilla de Caras Dentales */
+.odo-inspector-faces-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.odo-inspector-face-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.odo-inspector-face-item:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+  transform: translateX(2px);
+}
+
+.odo-inspector-face-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.face-key-pill {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-soft);
+}
+
+.face-fullname {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.face-status-text {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.face-status-text.sano {
+  color: var(--text-muted);
+}
+
+.face-status-text.caries {
+  color: var(--danger);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.face-status-text.obtur {
+  color: var(--info);
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.face-status-text.sellante {
+  color: var(--ok);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.face-status-text.fractura {
+  color: var(--warn);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+/* Tratamientos */
+.odo-treatment-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.odo-treatment-item-card {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.odo-treatment-item-card .tr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.odo-treatment-item-card .tr-category {
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.odo-treatment-item-card .tr-arancel {
+  font-weight: 800;
+  color: var(--ok);
+  font-size: 12px;
+}
+
+.odo-treatment-item-card .tr-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Historial */
+.odo-history-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.odo-history-item-card {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hist-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hist-doctor {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.hist-detail {
+  font-size: 11.5px;
+  color: var(--text-soft);
+  line-height: 1.35;
+}
+
+.odo-empty-mini {
+  padding: 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px dashed var(--border);
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Acciones Rápidas */
+.odo-inspector-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+}
+
+/* =========================================================
+   FIGURA DEL DIENTE & STAGE VISUALIZADOR DE TRATAMIENTOS
+   ========================================================= */
+
+.odo-inspector-unified-stage {
+  background: radial-gradient(circle at 50% 50%, var(--surface-2) 0%, var(--surface) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.odo-inspector-visualizer-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.odo-visualizer-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.odo-visualizer-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+
+.odo-visualizer-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 0;
+  width: 100%;
+  position: relative;
+}
+
+/* =========================================================
+   BOTÓN Y MODAL DE LEYENDA CLÍNICA DE TRATAMIENTOS (FDI)
+   ========================================================= */
+
+.odo-legend-open-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.odo-legend-open-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(59, 130, 246, 0.2);
+}
+
+.odo-legend-modal {
+  max-width: 760px !important;
+}
+
+.odo-legend-modal-body {
+  padding: 20px 24px;
+  max-height: 72vh;
+  overflow-y: auto;
+}
+
+.odo-legend-modal-intro {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+}
+
+.odo-legend-modal-intro p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.odo-legend-group-section {
+  margin-bottom: 22px;
+}
+
+.odo-legend-group-section:last-child {
+  margin-bottom: 8px;
+}
+
+.odo-legend-group-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin: 0 0 10px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.odo-legend-grid-modal {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.odo-legend-card-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-left-style: solid;
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.odo-legend-card-item:hover {
+  background: var(--surface-2);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.odo-legend-card-item.active {
+  background: var(--surface-2);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+}
+
+.odo-legend-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.odo-legend-color-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.odo-legend-card-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  flex: 1;
+}
+
+.odo-legend-active-badge {
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+}
+
+.odo-legend-card-desc {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.odo-legend-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.odo-legend-scope-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.odo-legend-select-action {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* CARAS DENTALES CON MÚLTIPLES TRATAMIENTOS SIMULTÁNEOS */
+.odo-stage-tooth-svg .face.multi-cond {
+  stroke: #0f172a !important;
+  stroke-width: 1.6px !important;
+  cursor: pointer;
+}
+
+.odo-stage-tooth-svg .face.multi-cond:hover {
+  filter: brightness(1.2) drop-shadow(0 0 6px rgba(59, 130, 246, 0.9)) !important;
+  stroke: #60a5fa !important;
+  stroke-width: 2px !important;
+}
+
+.face.multi-cond {
+  stroke: #0f172a;
+  stroke-width: 1.4px;
+}
+
+.odo-stage-svg-wrap {
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+  background: var(--surface, #ffffff);
+  border: 2px solid var(--border-strong, #c2d6ea);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.odo-stage-svg-wrap:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.18);
+}
+
+.odo-stage-tooth-svg {
+  width: 150px;
+  height: 150px;
+  display: block;
+  margin: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.09));
+}
+
+.odo-stage-tooth-svg .face {
+  stroke: #334155;
+  stroke-width: 1.8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.odo-stage-tooth-svg .face:not(.caries):not(.obtur):not(.sellante):not(.fractura):not(.multi-cond) {
+  fill: #ffffff;
+}
+
+.odo-stage-tooth-svg .face:hover,
+.odo-stage-tooth-svg .face.caries:hover,
+.odo-stage-tooth-svg .face.obtur:hover,
+.odo-stage-tooth-svg .face.sellante:hover,
+.odo-stage-tooth-svg .face.fractura:hover,
+.odo-stage-tooth-svg .face.multi-cond:hover {
+  filter: brightness(1.1) drop-shadow(0 0 8px rgba(37, 99, 235, 0.95)) !important;
+  stroke: #2563eb !important;
+  stroke-width: 2.4px !important;
+}
+
+.odo-stage-tooth-svg .face.caries {
+  fill: var(--danger, #ef4444) !important;
+  stroke: #b91c1c !important;
+}
+
+.odo-stage-tooth-svg .face.obtur {
+  fill: var(--info, #3b82f6) !important;
+  stroke: #1d4ed8 !important;
+}
+
+.odo-stage-tooth-svg .face.sellante {
+  fill: var(--ok, #10b981) !important;
+  stroke: #047857 !important;
+}
+
+.odo-stage-tooth-svg .face.fractura {
+  fill: var(--warn, #f59e0b) !important;
+  stroke: #b45309 !important;
+}
+
+/* Legend de tratamientos realizados en la figura */
+.odo-stage-treatments-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.odo-legend-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.4px;
+}
+
+.odo-legend-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.odo-legend-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  border: 1px solid transparent;
+  min-height: 32px;
+}
+
+.legend-chip-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  max-width: 45%;
+}
+
+.legend-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-chip-label {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.legend-chip-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.legend-chip-face {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.odo-legend-chip.chip-danger {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.odo-legend-chip.chip-danger .legend-chip-dot {
+  background: var(--danger, #ef4444);
+}
+
+.odo-legend-chip.chip-danger .legend-chip-face {
+  color: var(--danger, #ef4444);
+}
+
+.odo-legend-chip.chip-info {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.2);
+}
+
+.odo-legend-chip.chip-info .legend-chip-dot {
+  background: var(--info, #3b82f6);
+}
+
+.odo-legend-chip.chip-info .legend-chip-face {
+  color: var(--info, #3b82f6);
+}
+
+.odo-legend-chip.chip-ok {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.2);
+}
+
+.odo-legend-chip.chip-ok .legend-chip-dot {
+  background: var(--ok, #10b981);
+}
+
+.odo-legend-chip.chip-ok .legend-chip-face {
+  color: var(--ok, #10b981);
+}
+
+.odo-legend-chip.chip-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.2);
+}
+
+.odo-legend-chip.chip-warn .legend-chip-dot {
+  background: var(--warn, #f59e0b);
+}
+
+.odo-legend-chip.chip-warn .legend-chip-face {
+  color: var(--warn, #f59e0b);
+}
+
+.odo-legend-chip.chip-purple {
+  background: rgba(168, 85, 247, 0.08);
+  border-color: rgba(168, 85, 247, 0.2);
+}
+
+.odo-legend-chip.chip-purple .legend-chip-dot {
+  background: var(--purple, #a855f7);
+}
+
+.odo-legend-chip.chip-purple .legend-chip-face {
+  color: var(--purple, #a855f7);
+}
+
+.odo-legend-chip.chip-gold {
+  background: rgba(234, 179, 8, 0.08);
+  border-color: rgba(234, 179, 8, 0.2);
+}
+
+.odo-legend-chip.chip-gold .legend-chip-dot {
+  background: var(--gold, #eab308);
+}
+
+.odo-legend-chip.chip-gold .legend-chip-face {
+  color: var(--gold, #eab308);
+}
+
+.odo-legend-chip.chip-teal {
+  background: rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.2);
+}
+
+.odo-legend-chip.chip-teal .legend-chip-dot {
+  background: var(--teal, #06b6d4);
+}
+
+.odo-legend-chip.chip-teal .legend-chip-face {
+  color: var(--teal, #06b6d4);
+}
+
+.odo-legend-chip.chip-sano {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.odo-legend-chip.chip-sano .legend-chip-dot {
+  background: var(--ok, #10b981);
+}
+
+.odo-legend-chip.chip-sano .legend-chip-face {
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   RESUMEN COMPACTO & HISTORIAL CLÍNICO EXCLUSIVO DE LA PIEZA
+   ========================================================= */
+.odo-stage-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.odo-compact-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.odo-compact-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.odo-compact-title {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.3px;
+}
+
+.odo-compact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.odo-compact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  border: 1px solid transparent;
+  line-height: 1.25;
+  transition: all 0.15s ease;
+}
+
+.compact-pill-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.compact-pill-name {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.compact-pill-face {
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.odo-compact-pill.chip-danger {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.22);
+}
+.odo-compact-pill.chip-danger .compact-pill-dot { background: var(--danger, #ef4444); }
+.odo-compact-pill.chip-danger .compact-pill-face { color: var(--danger, #ef4444); }
+
+.odo-compact-pill.chip-info {
+  background: rgba(59, 130, 246, 0.08);
+  border-color: rgba(59, 130, 246, 0.22);
+}
+.odo-compact-pill.chip-info .compact-pill-dot { background: var(--info, #3b82f6); }
+.odo-compact-pill.chip-info .compact-pill-face { color: var(--info, #3b82f6); }
+
+.odo-compact-pill.chip-ok {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.22);
+}
+.odo-compact-pill.chip-ok .compact-pill-dot { background: var(--ok, #10b981); }
+.odo-compact-pill.chip-ok .compact-pill-face { color: var(--ok, #10b981); }
+
+.odo-compact-pill.chip-warn {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+.odo-compact-pill.chip-warn .compact-pill-dot { background: var(--warn, #f59e0b); }
+.odo-compact-pill.chip-warn .compact-pill-face { color: var(--warn, #f59e0b); }
+
+.odo-compact-pill.chip-purple {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.22);
+}
+.odo-compact-pill.chip-purple .compact-pill-dot { background: var(--purple, #8b5cf6); }
+.odo-compact-pill.chip-purple .compact-pill-face { color: var(--purple, #8b5cf6); }
+
+.odo-compact-pill.chip-gold {
+  background: rgba(234, 179, 8, 0.08);
+  border-color: rgba(234, 179, 8, 0.22);
+}
+.odo-compact-pill.chip-gold .compact-pill-dot { background: var(--gold, #eab308); }
+.odo-compact-pill.chip-gold .compact-pill-face { color: var(--gold, #eab308); }
+
+.odo-compact-pill.chip-teal {
+  background: rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.22);
+}
+.odo-compact-pill.chip-teal .compact-pill-dot { background: var(--teal, #06b6d4); }
+.odo-compact-pill.chip-teal .compact-pill-face { color: var(--teal, #06b6d4); }
+
+.odo-compact-pill.chip-sano {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+.odo-compact-pill.chip-sano .compact-pill-dot { background: var(--ok, #10b981); }
+.odo-compact-pill.chip-sano .compact-pill-face { color: var(--text-muted); }
+
+/* BOTÓN HISTORIAL DE DIENTE */
+.odo-tooth-history-btn-wrap {
+  width: 100%;
+}
+
+.odo-tooth-history-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.odo-tooth-history-btn:hover {
+  background: var(--hover);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.odo-tooth-history-btn .history-btn-count {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--primary);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 10px;
+}
+
+/* =========================================================
+   BARRA DE PROCEDIMIENTOS ESPECIALES & ORTODONCIA / PUENTES
+   ========================================================= */
+
+.odo-special-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+
+.odo-special-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.odo-special-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.ortho-scope-select {
+  height: 28px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ortho-scope-select:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.ortho-scope-select.active {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.ortho-remove-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: var(--danger, #ef4444);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ortho-remove-mini-btn:hover {
+  background: var(--danger, #ef4444);
+  color: #fff;
+}
+
+.ortho-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ortho-toggle-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.ortho-toggle-btn.active {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.2);
+}
+
+.ortho-toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.ortho-toggle-btn.active .ortho-toggle-dot {
+  background: var(--primary);
+  box-shadow: 0 0 6px var(--primary);
+}
+
+.ligature-color-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 4px;
+}
+
+.ligature-color-btn {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.12s ease;
+}
+
+.ligature-color-btn:hover {
+  transform: scale(1.2);
+}
+
+.ligature-color-btn.active {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.bridge-chip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(234, 179, 8, 0.12);
+  border: 1px solid rgba(234, 179, 8, 0.5);
+  color: #b45309;
+}
+
+.bridge-chip-delete {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-weight: 800;
+  padding: 0 2px;
+  font-size: 12px;
+}
+
+.bridge-chip-delete:hover {
+  color: #b91c1c;
+  transform: scale(1.2);
+}
+
+.bridge-inline-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.odo-inspector-special-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+
+.odo-inspector-special-card.ortho {
+  background: rgba(59, 130, 246, 0.06);
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+.odo-inspector-special-card.bridge {
+  background: rgba(234, 179, 8, 0.08);
+  border-color: rgba(234, 179, 8, 0.35);
+}
+
+.special-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.special-card-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.special-card-row span:last-child {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.special-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.1);
+}
+
+.btn-special-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--danger, #ef4444);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-special-remove:hover {
+  background: var(--danger, #ef4444);
+  color: #ffffff;
+}
+
+.btn-special-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: var(--primary, #3b82f6);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn-special-apply:hover {
+  background: var(--primary, #3b82f6);
+  color: #ffffff;
+}
+
+/* =========================================================
+   SELECTOR Y PINCEL DE TRATAMIENTOS DE LA PIEZA
+   ========================================================= */
+.odo-painter-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.odo-painter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.odo-painter-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+
+.odo-tool-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  display: inline-block;
+}
+
+/* =========================================================
+   SELECTOR DE MODO DE APLICACIÓN: CAMBIAR ACTUAL VS AGREGAR OTRO
+   ========================================================= */
+.odo-paint-mode-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  width: 100%;
+}
+
+.odo-paint-mode-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.odo-paint-mode-buttons {
+  display: flex;
+  width: 100%;
+  gap: 6px;
+}
+
+.odo-paint-mode-btn {
+  flex: 1 1 50%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.odo-paint-mode-btn:hover {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.odo-paint-mode-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.25);
+}
+
+/* =========================================================
+   SELECT2 CON BUSCADOR DE TRATAMIENTOS
+   ========================================================= */
+.odo-select2-container {
+  position: relative;
+  width: 100%;
+}
+
+.odo-select2-trigger {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s ease;
+}
+
+.odo-select2-trigger:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+}
+
+.odo-select2-trigger.active {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.odo-select2-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.odo-select2-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.odo-select2-selected-text {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.odo-select2-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.odo-select2-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.odo-select2-chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.odo-select2-chevron.rotated {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+/* POPOVER DESPLEGABLE CON BUSCADOR */
+.odo-select2-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.22), 0 4px 10px -2px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: odoPopDown 0.14s ease-out;
+}
+
+@keyframes odoPopDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BUSCADOR DENTRO DEL SELECT2 */
+.odo-select2-search-box {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.odo-select2-search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.odo-select2-search-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+  outline: none;
+}
+
+.odo-select2-search-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.odo-select2-search-clear {
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.odo-select2-search-clear:hover {
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* LISTA DE TRATAMIENTOS AGRUPADA */
+.odo-select2-list {
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 4px 0;
+  scrollbar-width: thin;
+}
+
+.odo-select2-group {
+  margin-bottom: 3px;
+}
+
+.odo-select2-group:last-child {
+  margin-bottom: 0;
+}
+
+.odo-select2-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 3px 10px;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--text-muted);
+}
+
+.odo-select2-group-count {
+  font-size: 9px;
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.odo-select2-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 10px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.odo-select2-item:hover {
+  background: var(--surface-2);
+}
+
+.odo-select2-item.selected {
+  background: rgba(59, 130, 246, 0.09);
+}
+
+.odo-select2-item-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.odo-select2-item-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.odo-select2-item.selected .odo-select2-item-title {
+  color: var(--primary);
+}
+
+.odo-select2-item-sub {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.odo-select2-item-check {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.odo-select2-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.odo-painter-select {
+  width: 100%;
+  height: 36px;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  padding: 0 10px;
+  transition: all 0.15s ease;
+}
+
+.odo-painter-select:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.odo-painter-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.odo-painter-hint {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.odo-legend-chip-remove {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  transition: all 0.15s ease;
+}
+
+.odo-legend-chip-remove:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--danger, #ef4444);
+}

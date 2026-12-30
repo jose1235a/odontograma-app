@@ -1,0 +1,62 @@
+# ==============================================================================
+# DENTAL FJL / NEXORA DENTAL - DOCKER COMPOSE ORCHESTRATION
+# Infraestructura: PostgreSQL 16 (Alpine) + pgAdmin 4 + Auto-inicialización SQL
+# ==============================================================================
+
+services:
+  # Base de Datos Relacional PostgreSQL 16 (Multi-tenant con JSONB y RLS)
+  postgres:
+    image: postgres:16-alpine
+    container_name: dental-fjl-postgres
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dental_fjl}
+      POSTGRES_USER: ${POSTGRES_USER:-dental_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dental_secure_2026}
+      PGDATA: /var/lib/postgresql/data/pgdata
+      TZ: America/Lima
+    volumes:
+      # Persistencia de datos en volumen Docker nombrado
+      - postgres_data:/var/lib/postgresql/data
+      # Inicialización automática con el esquema y datos semilla de PostgreSQL
+      - ./database_postgres.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-dental_user} -d ${POSTGRES_DB:-dental_fjl}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - dental-network
+
+  # Panel Web Administrativo pgAdmin 4 (Opcional para inspección visual de tablas y datos)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: dental-fjl-pgadmin
+    restart: unless-stopped
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@dentalfjl.pe}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin123}
+      TZ: America/Lima
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - dental-network
+
+volumes:
+  postgres_data:
+    name: dental_fjl_postgres_data
+  pgadmin_data:
+    name: dental_fjl_pgadmin_data
+
+networks:
+  dental-network:
+    name: dental_fjl_network
+    driver: bridge

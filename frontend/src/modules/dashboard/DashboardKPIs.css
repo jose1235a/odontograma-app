@@ -1,0 +1,186 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - DASHBOARD: KPIS CORPORATIVOS
+   Pure Native CSS - 100% Token Driven (Light & Dark Mode)
+   ========================================================= */
+
+/* =========================================================
+   3. KPIS CON BORDES ESTÉTICOS Y COLOR REFINADO
+   ========================================================= */
+.dashboard-module .corp-kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .dashboard-module .corp-kpis-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-module .corp-kpis-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.corp-kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.corp-kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+/* Acentos de Borde Superior para cada KPI */
+.corp-kpi-card.kpi-blue {
+  border-top: 3px solid #2563eb;
+}
+.corp-kpi-card.kpi-blue:hover {
+  box-shadow: 0 8px 22px -3px rgba(37, 99, 235, 0.12);
+}
+
+.corp-kpi-card.kpi-emerald {
+  border-top: 3px solid #10b981;
+}
+.corp-kpi-card.kpi-emerald:hover {
+  box-shadow: 0 8px 22px -3px rgba(16, 185, 129, 0.12);
+}
+
+.corp-kpi-card.kpi-purple {
+  border-top: 3px solid #8b5cf6;
+}
+.corp-kpi-card.kpi-purple:hover {
+  box-shadow: 0 8px 22px -3px rgba(139, 92, 246, 0.12);
+}
+
+.corp-kpi-card.kpi-amber {
+  border-top: 3px solid #f59e0b;
+}
+.corp-kpi-card.kpi-amber:hover {
+  box-shadow: 0 8px 22px -3px rgba(245, 158, 11, 0.12);
+}
+
+.corp-kpi-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.corp-kpi-ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.corp-kpi-card:hover .corp-kpi-ic {
+  transform: scale(1.08);
+}
+
+.corp-kpi-ic.primary {
+  color: #1d4ed8;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(59, 130, 246, 0.24) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+}
+
+:root[data-theme="dark"] .corp-kpi-ic.primary {
+  color: #60a5fa;
+  background: rgba(37, 99, 235, 0.22);
+  border-color: rgba(59, 130, 246, 0.35);
+}
+
+.corp-kpi-ic.ok {
+  color: #059669;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.24) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+}
+
+:root[data-theme="dark"] .corp-kpi-ic.ok {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.corp-kpi-ic.purple {
+  color: #7c3aed;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12) 0%, rgba(124, 58, 237, 0.24) 100%);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+}
+
+:root[data-theme="dark"] .corp-kpi-ic.purple {
+  color: #a78bfa;
+  background: rgba(139, 92, 246, 0.22);
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+.corp-kpi-ic.warn {
+  color: #d97706;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(217, 119, 6, 0.24) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+}
+
+:root[data-theme="dark"] .corp-kpi-ic.warn {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.corp-kpi-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.corp-kpi-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.corp-kpi-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 7px;
+  font-size: 11.5px;
+}
+
+.corp-kpi-trend {
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.corp-kpi-trend.up {
+  color: var(--ok);
+}
+
+.corp-kpi-trend.down {
+  color: var(--warn);
+}
+

@@ -1,0 +1,103 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - PLANES: TABLA COMPARATIVA B2B
+   Pure Native CSS - Enterprise Corporate Standard
+   ========================================================= */
+
+/* =========================================================
+   4. TABLA COMPARATIVA DETALLADA DE CARACTERÍSTICAS
+   ========================================================= */
+.matrix-card {
+  margin-top: 20px;
+}
+
+.matrix-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.matrix-head-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.matrix-head-title h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--text);
+}
+
+.matrix-table th {
+  padding: 14px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.matrix-table td {
+  padding: 14px 20px;
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+
+/* Fila de Categoría Agrupadora */
+.matrix-cat-row td {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 11px 20px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Resaltado de la Columna Pro */
+.matrix-table th.highlight-col {
+  background: rgba(2, 132, 199, 0.05);
+  color: var(--primary);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+.matrix-table td.highlight-col {
+  background: rgba(2, 132, 199, 0.04);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+:root[data-theme="dark"] .matrix-table th.highlight-col {
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--primary-2);
+}
+
+:root[data-theme="dark"] .matrix-table td.highlight-col {
+  background: rgba(56, 189, 248, 0.05);
+}
+
+.matrix-check {
+  color: #10b981;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-theme="dark"] .matrix-check {
+  color: #34d399;
+}
+
+.matrix-dash {
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.4;
+}
+
+.font-bold {
+  font-weight: 700;
+  color: var(--text);
+}
+

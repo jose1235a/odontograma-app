@@ -1,0 +1,238 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - CAJA: MOVIMIENTOS & VOUCHER SUNAT
+   Pure Native CSS - Enterprise Corporate Standard
+   ========================================================= */
+
+.caja-tx-card .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Optimización compacta y proporcional para la tabla de caja */
+.caja-tx-card table.data {
+  width: 100%;
+  min-width: 530px;
+  table-layout: auto;
+  border-collapse: collapse;
+}
+
+.caja-tx-card table.data thead th {
+  padding: 9px 8px !important;
+  font-size: 10.5px !important;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.caja-tx-card table.data tbody td {
+  padding: 8px 8px !important;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.caja-tx-date {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.caja-tx-monto {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.caja-tx-method-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.caja-tx-method-pill.yape {
+  background: rgba(139, 92, 246, 0.1);
+  color: #8b5cf6;
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.caja-tx-method-pill.plin {
+  background: rgba(6, 182, 212, 0.1);
+  color: #06b6d4;
+  border: 1px solid rgba(6, 182, 212, 0.2);
+}
+
+.caja-tx-method-pill.efectivo {
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--ok);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+}
+
+.caja-tx-method-pill.tarjeta {
+  background: var(--primary-soft);
+  color: var(--primary-2);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+.caja-btn-delete {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.caja-btn-delete:hover {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--danger);
+  border-color: rgba(220, 38, 38, 0.2);
+}
+
+/* Time Pill */
+.time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* Transacciones: Sub-elementos y Badges */
+.caja-tx-comp-sub {
+  margin-top: 2px;
+}
+
+.caja-tx-comp-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--primary-2);
+}
+
+.caja-tx-concept {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.caja-tx-doc-sub {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.caja-tx-desc-sub {
+  font-size: 10px;
+  color: var(--danger);
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.caja-tx-ref-sub {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.caja-table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* Voucher / Ticket Modal Preview */
+.caja-voucher-preview {
+  background: #ffffff;
+  color: #1e293b;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px dashed #cbd5e1;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+[data-theme='dark'] .caja-voucher-preview {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+.voucher-ticket-head {
+  text-align: center;
+  border-bottom: 1px dashed currentColor;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.voucher-clinic-name {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 2px 0;
+  letter-spacing: 0.5px;
+}
+
+.voucher-clinic-sub {
+  font-size: 11px;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.voucher-ticket-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.voucher-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.voucher-ticket-foot {
+  border-top: 1px dashed currentColor;
+  padding-top: 12px;
+  text-align: center;
+  font-size: 11px;
+  opacity: 0.85;
+}
+

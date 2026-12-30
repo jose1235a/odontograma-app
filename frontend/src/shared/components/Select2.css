@@ -1,0 +1,193 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - SELECT2 (SEARCHABLE COMBOBOX)
+   Componente Select Buscable 100% Nativo en Tokens CSS
+   ========================================================= */
+
+.select2-container {
+  position: relative;
+  width: 100%;
+}
+
+.select2-trigger {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--input-bg, var(--surface));
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.select2-trigger:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.select2-trigger.open {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-ring);
+}
+
+.select2-trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--surface-2);
+}
+
+.select2-value-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.select2-value-text {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.select2-placeholder {
+  color: var(--text-muted);
+}
+
+.select2-chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.select2-trigger.open .select2-chevron {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+/* MENÚ DESPLEGABLE */
+.select2-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg, 0 10px 25px -5px rgba(0, 0, 0, 0.15));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: select2Enter 0.15s ease-out;
+}
+
+@keyframes select2Enter {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.select2-search-box {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.select2-search-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 8px 0 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12.5px;
+  font-family: inherit;
+  outline: none;
+}
+
+.select2-search-input:focus {
+  border-color: var(--primary);
+}
+
+.select2-search-icon {
+  position: absolute;
+  left: 18px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.select2-options-list {
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.select2-option {
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+  user-select: none;
+}
+
+.select2-option:hover {
+  background: var(--hover, rgba(15, 23, 42, 0.05));
+}
+
+.select2-option.selected {
+  background: var(--primary-soft, rgba(37, 99, 235, 0.1));
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.select2-option-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.select2-option-label {
+  line-height: 1.3;
+}
+
+.select2-option-sublabel {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.select2-empty-msg {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+

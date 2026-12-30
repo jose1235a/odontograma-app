@@ -1,0 +1,441 @@
+/* =========================================================
+   DENTAL FC - MÓDULO DE PACIENTES: TABLA Y LISTA DE REGISTROS
+   Pure Native CSS - 100% Token Driven (Light & Dark Mode)
+   ========================================================= */
+
+/* =========================================================
+   3. TABLA DE PACIENTES ELEVADA Y ESTÉTICA
+   ========================================================= */
+.pacientes-table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.pacientes-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pacientes-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.pacientes-table thead th {
+  background: var(--surface-2);
+  padding: 12px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.pacientes-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.15s ease;
+}
+
+.pacientes-table tbody tr:hover {
+  background-color: rgba(37, 99, 235, 0.03);
+}
+
+:root[data-theme="dark"] .pacientes-table tbody tr:hover {
+  background-color: rgba(37, 99, 235, 0.08);
+}
+
+.pacientes-table tbody td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+/* Estrella de Favoritos Interactiva */
+.paciente-star-btn {
+  background: transparent;
+  border: none;
+  color: var(--border-strong);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.paciente-star-btn:hover {
+  color: #f59e0b;
+  transform: scale(1.15);
+}
+
+.paciente-star-btn.is-fav {
+  color: #f59e0b;
+}
+
+/* Celda de Usuario / Paciente */
+.paciente-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.paciente-user-cell:hover .paciente-name {
+  color: var(--primary);
+}
+
+.paciente-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  transition: color 0.15s ease;
+}
+
+.paciente-hc {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-top: 2px;
+}
+
+/* Indicadores de Sexo y Contacto */
+.sex-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sex-badge.f {
+  color: #ec4899;
+}
+
+.sex-badge.m {
+  color: #0284c7;
+}
+
+.paciente-contact-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.phone-wa-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.phone-wa-link:hover {
+  color: #10b981;
+}
+
+.mail-link {
+  color: var(--text-muted);
+  font-size: 11.5px;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.mail-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* Tags de Paciente (Clickable Filter) */
+.paciente-tag-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.paciente-tag-pill:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.paciente-tag-pill.active-tag {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+/* Estados Clínicos */
+.paciente-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.paciente-status-chip.activo {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+:root[data-theme="dark"] .paciente-status-chip.activo {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+}
+
+.paciente-status-chip.moroso {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+:root[data-theme="dark"] .paciente-status-chip.moroso {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.paciente-status-chip.inactivo {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.paciente-status-chip .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Botones de Acción de Fila: 1 arriba, 2 en medio y 1 abajo (Formato 1-2-1) */
+.paciente-actions-1-2-1 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3.5px;
+  width: 126px;
+  margin: 0 auto;
+}
+
+.paciente-actions-1-2-1 .btn-action-full {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+.paciente-actions-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  width: 130px;
+  margin: 0 auto;
+}
+
+.btn-action-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  height: 23px;
+  padding: 0 4px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.btn-action-tile svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.btn-action-tile:hover {
+  transform: translateY(-1px);
+}
+
+.btn-action-tile.perfil,
+.btn-action-tile.ficha {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.btn-action-tile.perfil:hover,
+.btn-action-tile.ficha:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.15);
+}
+
+.btn-action-tile.historia,
+.btn-action-tile.odonto {
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--primary);
+  border-color: rgba(37, 99, 235, 0.25);
+}
+:root[data-theme="dark"] .btn-action-tile.historia,
+:root[data-theme="dark"] .btn-action-tile.odonto {
+  background: rgba(37, 99, 235, 0.18);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.35);
+}
+.btn-action-tile.historia:hover,
+.btn-action-tile.odonto:hover {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.pf-clinical-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(37, 99, 235, 0.05);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+.pf-clinical-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+.pf-clinical-banner-text b {
+  color: var(--primary);
+}
+
+.btn-action-tile.edit {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.btn-action-tile.edit:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08);
+}
+
+.btn-action-tile.delete {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.btn-action-tile.delete:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #dc2626;
+  box-shadow: 0 2px 5px rgba(239, 68, 68, 0.15);
+}
+:root[data-theme="dark"] .btn-action-tile.delete:hover {
+  color: #f87171;
+}
+
+.paciente-actions-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.btn-table-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.btn-table-action:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+.btn-table-action.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-table-action.primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-table-action.danger:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #dc2626;
+}
+
+/* =========================================================
+   5. ESTADO VACÍO (EMPTY STATE)
+   ========================================================= */
+.pacientes-empty-state {
+  padding: 48px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+}
+
+.pacientes-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+

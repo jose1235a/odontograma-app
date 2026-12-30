@@ -1,0 +1,298 @@
+/* =========================================================
+   DENTAL FC - MÓDULO DE PACIENTES Y CLIENTES
+   Pure Native CSS - 100% Token Driven (Light & Dark Mode)
+   ========================================================= */
+@import './PacientesTable.css';
+@import './PacienteCard.css';
+@import './FichaPacientePage.css';
+
+.pacientes-module {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.22s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   1. KPIS CORPORATIVOS CON ACENTOS DE COLOR (3 COLUMNAS LIMPIAS)
+   ========================================================= */
+.pacientes-module .corp-kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 16px;
+}
+
+@media (max-width: 960px) {
+  .pacientes-module .corp-kpis-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .pacientes-module .corp-kpis-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.pacientes-module .corp-kpis-grid .corp-kpi-card:nth-child(1) {
+  border-top: 3px solid #2563eb;
+}
+.pacientes-module .corp-kpis-grid .corp-kpi-card:nth-child(2) {
+  border-top: 3px solid #10b981;
+}
+.pacientes-module .corp-kpis-grid .corp-kpi-card:nth-child(3) {
+  border-top: 3px solid #f59e0b;
+}
+
+.pacientes-module .corp-kpi-ic.primary {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12) 0%, rgba(59, 130, 246, 0.22) 100%);
+  color: #2563eb;
+  border: 1px solid rgba(37, 99, 235, 0.3);
+}
+:root[data-theme="dark"] .pacientes-module .corp-kpi-ic.primary {
+  background: rgba(37, 99, 235, 0.22);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+.pacientes-module .corp-kpi-ic.ok {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(52, 211, 153, 0.22) 100%);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+:root[data-theme="dark"] .pacientes-module .corp-kpi-ic.ok {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.pacientes-module .corp-kpi-ic.purple {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.12) 0%, rgba(167, 139, 250, 0.22) 100%);
+  color: #7c3aed;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+:root[data-theme="dark"] .pacientes-module .corp-kpi-ic.purple {
+  background: rgba(139, 92, 246, 0.22);
+  color: #c4b5fd;
+  border-color: rgba(139, 92, 246, 0.45);
+}
+
+.pacientes-module .corp-kpi-ic.warn {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(251, 191, 36, 0.22) 100%);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+:root[data-theme="dark"] .pacientes-module .corp-kpi-ic.warn {
+  background: rgba(245, 158, 11, 0.22);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+/* =========================================================
+   2. BARRA DE BÚSQUEDA Y FILTROS EJECUTIVA
+   ========================================================= */
+.pacientes-filter-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+}
+
+.pacientes-search-wrap {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: all 0.15s ease;
+}
+
+.pacientes-search-wrap:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background: var(--surface);
+}
+
+.pacientes-search-wrap input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 13px;
+  color: var(--text);
+  outline: none;
+  font-family: inherit;
+}
+
+.pacientes-search-wrap input::placeholder {
+  color: var(--text-muted);
+}
+
+.pacientes-chips-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pacientes-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pacientes-chip-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.pacientes-chip-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px -1px rgba(37, 99, 235, 0.35);
+}
+
+.pacientes-chip-btn .dot-active {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.pacientes-chip-btn .dot-warn {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+/* Selector de Orden */
+.pacientes-sort-wrap {
+  display: flex;
+  align-items: center;
+}
+
+.pacientes-sort-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  outline: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pacientes-sort-select:hover,
+.pacientes-sort-select:focus {
+  border-color: var(--primary);
+}
+
+.pacientes-view-seg {
+  display: flex;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.pacientes-view-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pacientes-view-seg button.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+/* Barra de Filtros Activos & Contador */
+.pacientes-active-filters-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  padding: 0 4px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.paciente-filter-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.paciente-filter-tag-chip button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: currentColor;
+  padding: 0;
+}
+
+.pacientes-reset-btn {
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pacientes-reset-btn:hover {
+  text-decoration: underline;
+}

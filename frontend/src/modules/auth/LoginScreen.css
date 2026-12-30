@@ -1,0 +1,9 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - LOGIN SCREEN STYLES
+   Separado en 2 archivos modulares:
+   1. LoginScreenLeft.css  -> Showcase Dental, Animación e Ilustración
+   2. LoginScreenRight.css -> Workspace de Acceso, Formulario y Chips
+   ========================================================= */
+
+@import './LoginScreenLeft.css';
+@import './LoginScreenRight.css';

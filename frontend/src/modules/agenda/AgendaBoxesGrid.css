@@ -1,0 +1,249 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - AGENDA: MATRIZ DE SILLONES / BOXES
+   Pure Native CSS - Enterprise Corporate Standard
+   ========================================================= */
+
+/* =========================================================
+   4. MATRIZ DE SILLONES / BOXES
+   ========================================================= */
+.agenda-matrix-wrap {
+  padding: 0;
+  overflow: hidden;
+}
+
+.agenda-matrix-header-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.matrix-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.legend-chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+.legend-chip .dot.ok { background: var(--ok); }
+.legend-chip .dot.warn { background: var(--warn); }
+.legend-chip .dot.info { background: var(--primary); }
+.legend-chip .dot.danger { background: var(--danger); }
+.legend-chip .dot.dot-vacant {
+  border: 1.5px dashed var(--text-muted);
+  background: transparent;
+}
+
+.matrix-counter-txt {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.agenda-matrix {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  overflow-x: auto;
+}
+
+.ag-matrix-h {
+  background: var(--surface-2);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.ag-matrix-h.time-col {
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ag-doc-badge-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ag-doc-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ag-doc-name {
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.ag-doc-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.ag-matrix-time {
+  background: var(--surface-2);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.time-val {
+  font-size: 13px;
+  font-weight: 800;
+  font-family: var(--font-mono, monospace);
+  color: var(--text);
+}
+
+.time-sub {
+  font-size: 9.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ag-matrix-slot {
+  background: var(--surface);
+  min-height: 84px;
+  padding: 6px;
+  position: relative;
+  transition: background 0.15s ease;
+  cursor: pointer;
+}
+
+.ag-matrix-slot.vacant:hover {
+  background: var(--surface-2);
+}
+
+.slot-empty-prompt {
+  display: none;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--primary);
+  border: 1px dashed rgba(37, 99, 235, 0.4);
+  border-radius: 6px;
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.ag-matrix-slot.vacant:hover .slot-empty-prompt {
+  display: flex;
+}
+
+/* Tarjeta de Cita */
+.ag-corp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.15s ease;
+  cursor: pointer;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.ag-corp-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.ag-corp-card.ok { border-left: 3.5px solid var(--ok); }
+.ag-corp-card.warn { border-left: 3.5px solid var(--warn); }
+.ag-corp-card.info { border-left: 3.5px solid var(--primary); }
+.ag-corp-card.danger { border-left: 3.5px solid var(--danger); opacity: 0.75; }
+
+.ag-corp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.ag-corp-pat {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ag-corp-treat {
+  font-size: 11px;
+  color: var(--text-soft);
+  line-height: 1.3;
+}
+
+.ag-corp-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border);
+  padding-top: 4px;
+}
+
+.ag-corp-cost {
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-mono, monospace);
+}
+

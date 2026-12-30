@@ -1,0 +1,341 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - DOCTOR CARD COMPONENT STYLES
+   Isolated stylesheet for Elevated Doctor Profile Cards
+   ========================================================= */
+
+/* Grid de Tarjetas de Doctores */
+.docgrid-elevated {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+/* Tarjeta Elevada de Doctor */
+.doccard-elevated {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+  outline: none;
+}
+
+.doccard-elevated:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: 0 14px 28px -4px rgba(15, 23, 42, 0.08), 0 6px 12px -2px rgba(15, 23, 42, 0.04);
+}
+
+.doccard-elevated:focus-visible {
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}
+
+/* Barra superior de acento */
+.doccard-accent-bar {
+  height: 4px;
+  width: 100%;
+}
+
+.doccard-body {
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  justify-content: space-between;
+}
+
+/* Cabecera de la Tarjeta (Avatar + Identidad) */
+.doccard-header {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.doccard-avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.doccard-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.doccard-avatar-status {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid var(--surface);
+}
+
+.sdot-pulse.ok {
+  background: var(--ok);
+  animation: pulseGreen 2.2s infinite;
+}
+
+.sdot-pulse.info {
+  background: var(--primary);
+}
+
+.sdot-pulse.purple {
+  background: #8b5cf6;
+}
+
+.sdot-pulse.warn {
+  background: var(--warn);
+}
+
+.doccard-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.doccard-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.doccard-name {
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doccard-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.doccard-rating b {
+  font-weight: 700;
+}
+
+.doccard-rating .reviews {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.doccard-tags-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.doccard-specialty-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2.5px 8px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* Variantes de Especialidad */
+.esp-blue { background: rgba(37, 99, 235, 0.08); color: var(--primary); }
+.esp-teal { background: rgba(13, 148, 136, 0.08); color: #0d9488; }
+.esp-indigo { background: rgba(79, 70, 229, 0.08); color: #4f46e5; }
+.esp-purple { background: rgba(124, 58, 237, 0.08); color: #7c3aed; }
+.esp-amber { background: rgba(217, 119, 6, 0.08); color: #d97706; }
+.esp-rose { background: rgba(219, 39, 119, 0.08); color: #db2777; }
+.esp-cyan { background: rgba(2, 132, 199, 0.08); color: #0284c7; }
+.esp-emerald { background: rgba(5, 150, 105, 0.08); color: #059669; }
+
+.doccard-cop-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+/* Tira Operativa (Sillón + Turno) */
+.doccard-op-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.doccard-op-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.doccard-op-item svg {
+  color: var(--text-muted);
+}
+
+/* Bento Stats (Pacientes, Citas Hoy, Experiencia) */
+.doccard-bento-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.bento-tile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.bento-tile:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.bento-icon-wrapper {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.bento-icon-wrapper.blue { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+.bento-icon-wrapper.green { background: rgba(16, 185, 129, 0.1); color: var(--ok); }
+.bento-icon-wrapper.purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+
+.bento-val {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+
+.bento-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Pie de Tarjeta & Acciones */
+.doccard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3.5px 9px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-status.ok { background: rgba(16, 185, 129, 0.1); color: var(--ok); }
+.badge-status.info { background: rgba(37, 99, 235, 0.1); color: var(--primary); }
+.badge-status.purple { background: rgba(139, 92, 246, 0.1); color: #8b5cf6; }
+.badge-status.warn { background: rgba(245, 158, 11, 0.1); color: var(--warn); }
+
+.doccard-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.doc-btn-icon-wa {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.doc-btn-icon-wa:hover {
+  background: #25D366;
+  color: #fff;
+  border-color: #25D366;
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+}
+
+.doc-btn-ficha,
+.doc-btn-agenda {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  gap: 5px;
+}
+

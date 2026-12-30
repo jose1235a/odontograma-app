@@ -1,0 +1,113 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - REPORTES: ESTILOS DE TABLAS & STATUS
+   Pure Native CSS - 100% Token Driven (Light & Dark Mode)
+   ========================================================= */
+
+/* =========================================================
+   BARRAS DE PROGRESO DE DEUDA Y CARTERA
+   ========================================================= */
+.deuda-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+}
+
+.deuda-progress-bar {
+  height: 6px;
+  width: 100%;
+  background: var(--surface-3);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.deuda-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.deuda-progress-fill.low {
+  background: linear-gradient(90deg, #ef4444 0%, #dc2626 100%);
+}
+
+.deuda-progress-fill.mid {
+  background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+}
+
+.deuda-progress-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* =========================================================
+   CHIPS DE ESTADO TRIBUTARIO Y MOROSIDAD
+   ========================================================= */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill.al-dia {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--ok);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.status-pill.por-vencer {
+  background: rgba(245, 158, 11, 0.1);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.status-pill.moroso {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+/* =========================================================
+   BOTONES DE ACCIÓN RÁPIDA EN TABLAS
+   ========================================================= */
+.table-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.table-action-btn:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+
+.table-action-btn.whatsapp {
+  background: rgba(37, 211, 102, 0.1);
+  color: #128c7e;
+  border-color: rgba(37, 211, 102, 0.25);
+}
+
+.table-action-btn.whatsapp:hover {
+  background: rgba(37, 211, 102, 0.2);
+}
+

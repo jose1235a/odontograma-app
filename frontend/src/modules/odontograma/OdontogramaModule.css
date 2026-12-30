@@ -1,0 +1,11 @@
+/* =========================================================
+   DENTAL FJL — ODONTOGRAMA CLÍNICO INTERACTIVO (FDI / MINSA)
+   Hoja de Estilos Principal (Índice Maestro Modularizado)
+   ========================================================= */
+
+@import './styles/odontograma-layout.css';
+@import './styles/odontograma-boca-real.css';
+@import './styles/odontograma-ortogonal.css';
+@import './styles/odontograma-herramientas.css';
+@import './styles/odontograma-tratamiento.css';
+@import './styles/odontograma-inspector.css';

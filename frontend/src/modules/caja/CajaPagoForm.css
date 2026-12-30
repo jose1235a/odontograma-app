@@ -1,0 +1,382 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - CAJA: FORMULARIO REGISTRAR NUEVO PAGO
+   Pure Native CSS - Enterprise Corporate Standard
+   ========================================================= */
+
+/* =========================================================
+   COLUMNA IZQUIERDA: FORMULARIO REGISTRAR NUEVO PAGO
+   ========================================================= */
+.caja-pay-form-card {
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.caja-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.caja-card-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.caja-card-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+}
+
+.caja-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.input-prefix-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-prefix {
+  position: absolute;
+  left: 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.input-with-prefix {
+  padding-left: 44px !important;
+  font-weight: 700;
+  font-size: 15px;
+  font-family: var(--font-mono);
+}
+
+/* Selector Grilla de 5 Métodos de Pago */
+.metodo-pago-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.metodo-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 4px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.metodo-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-3);
+  transform: translateY(-1px);
+}
+
+.metodo-icon-wrapper {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.yape-bg {
+  background: rgba(139, 92, 246, 0.12);
+  color: #8b5cf6;
+}
+
+.plin-bg {
+  background: rgba(6, 182, 212, 0.12);
+  color: #06b6d4;
+}
+
+.efectivo-bg {
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--ok);
+}
+
+.tarjeta-bg {
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary);
+}
+
+.transferencia-bg {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+}
+
+.metodo-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.metodo-check-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Estados Activos por Método */
+.metodo-btn.yape.active {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.08);
+  box-shadow: 0 0 0 1px #8b5cf6;
+}
+
+.metodo-btn.plin.active {
+  border-color: #06b6d4;
+  background: rgba(6, 182, 212, 0.08);
+  box-shadow: 0 0 0 1px #06b6d4;
+}
+
+.metodo-btn.efectivo.active {
+  border-color: var(--ok);
+  background: rgba(22, 163, 74, 0.08);
+  box-shadow: 0 0 0 1px var(--ok);
+}
+
+.metodo-btn.tarjeta.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.metodo-btn.transferencia.active {
+  border-color: #d97706;
+  background: rgba(245, 158, 11, 0.08);
+  box-shadow: 0 0 0 1px #d97706;
+}
+
+/* Selector de Comprobante Tributario Electrónico */
+.caja-comp-selector {
+  display: flex;
+  gap: 6px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.caja-comp-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.caja-comp-btn:hover {
+  color: var(--text);
+  background: var(--surface-3);
+}
+
+.caja-comp-btn.active {
+  background: var(--surface);
+  color: var(--primary-2);
+  border-color: var(--border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  font-weight: 700;
+}
+
+.caja-comp-tag {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.caja-comp-btn.active .caja-comp-tag {
+  background: var(--primary-soft);
+  color: var(--primary-2);
+}
+
+/* Campos para Factura Electrónica */
+.caja-factura-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px dashed var(--primary);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Fila de 2 Columnas */
+.caja-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .caja-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Preview Neto y Descuento */
+.caja-neto-preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 7px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.caja-neto-amount {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ok);
+}
+
+/* Comisión Médica */
+.caja-doc-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.caja-commission-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--ok);
+  font-weight: 600;
+  font-size: 11px;
+}
+
+/* Referencia de Pago */
+.caja-ref-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.caja-efectivo-notice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  background: rgba(22, 163, 74, 0.08);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  font-size: 11.5px;
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.db-col-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  letter-spacing: 0.3px;
+}
+
+.caja-badge-active-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ok);
+  background: rgba(16, 185, 129, 0.1);
+  padding: 2px 7px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.btn-registrar-pago {
+  height: 44px;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+

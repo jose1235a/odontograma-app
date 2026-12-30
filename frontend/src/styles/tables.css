@@ -1,0 +1,238 @@
+/* =========================================================
+   DENTAL FJL / NEXORA - TABLAS DE DATOS & FILAS
+   Pure Native CSS - Enterprise Design Standard
+   ========================================================= */
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 0 0 12px 12px;
+  width: 100%;
+}
+
+.table-wrap::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+  background: var(--surface-2);
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+table.data,
+table.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+table.data thead th,
+table.table thead th {
+  padding: 10px 14px;
+  background: var(--surface-2);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+table.data tbody td,
+table.table tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-soft);
+  vertical-align: middle;
+  transition: background 0.12s ease;
+}
+
+table.data tbody tr:nth-child(even) td,
+table.table tbody tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.012);
+}
+
+table.data tbody tr:hover td,
+table.table tbody tr:hover td {
+  background: var(--hover);
+}
+
+table.data tbody tr:last-child td,
+table.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.data tfoot td,
+table.table tfoot td {
+  border-top: 2px solid var(--border-strong);
+  padding: 10px 14px;
+}
+
+/* Utilidades de Alineación y Tipografía de Celdas */
+table.data .col-mono,
+table.data .code,
+table.table .code {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+table.data .col-price,
+table.data .col-money,
+table.data .col-num,
+table.table .text-right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+table.data .col-center,
+table.table .text-center {
+  text-align: center;
+}
+
+/* Celdas con Usuario / Paciente */
+.cell-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.row-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+/* =========================================================
+   ACCIONES DE FILA: 2 VERTICALES Y 1 ABAJO DE ESOS
+   ========================================================= */
+.row-actions-2-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+  width: 100%;
+  max-width: 115px;
+  margin: 0 auto;
+}
+
+.row-actions-2-1 .act-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4.5px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  width: 100%;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.row-actions-2-1 .act-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--hover);
+  transform: translateY(-0.5px);
+}
+
+.row-actions-2-1 .act-btn.primary {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: rgba(37, 99, 235, 0.28);
+}
+
+.row-actions-2-1 .act-btn.primary:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.row-actions-2-1 .act-btn.warn {
+  color: var(--warn);
+  border-color: rgba(217, 119, 6, 0.25);
+}
+
+.row-actions-2-1 .act-btn.warn:hover {
+  background: var(--warn);
+  color: #ffffff;
+}
+
+.row-actions-2-1 .act-btn.danger {
+  color: var(--err);
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+.row-actions-2-1 .act-btn.danger:hover {
+  background: var(--err);
+  color: #ffffff;
+}
+
+.row-actions-2-1 .act-btn.bottom {
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.row-actions-2-1 .act-btn.bottom:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.act {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.act:hover {
+  background: var(--hover);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Filas de Listas Simples */
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.list-row:last-child {
+  border-bottom: none;
+}
+
+.list-row-pro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  gap: 14px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.list-row-pro:hover {
+  border-color: var(--border-strong);
+}
